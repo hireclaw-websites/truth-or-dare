@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth or Dare - Party Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">TRUTH OR DARE</h1>
+            <p class="subtitle">The Ultimate Party Game</p>
+        </header>
+
+        <!-- Mode Selector -->
+        <section class="mode-selector" id="modeSelector">
+            <h2>Choose Your Mode</h2>
+            <div class="mode-grid">
+                <button class="mode-btn classic" data-mode="classic">
+                    <span class="mode-icon">🎲</span>
+                    <span class="mode-name">Classic</span>
+                    <span class="mode-desc">Timeless favorites</span>
+                </button>
+                <button class="mode-btn party" data-mode="party">
+                    <span class="mode-icon">🎉</span>
+                    <span class="mode-name">Party</span>
+                    <span class="mode-desc">Wild & fun</span>
+                </button>
+                <button class="mode-btn spicy" data-mode="spicy">
+                    <span class="mode-icon">🔥</span>
+                    <span class="mode-name">Spicy</span>
+                    <span class="mode-desc">For adults only</span>
+                </button>
+                <button class="mode-btn kids" data-mode="kids">
+                    <span class="mode-icon">🌈</span>
+                    <span class="mode-name">Kids</span>
+                    <span class="mode-desc">Family friendly</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Area -->
+        <section class="game-area hidden" id="gameArea">
+            <div class="mode-indicator">
+                <span id="currentMode">Classic</span> Mode
+            </div>
+
+            <!-- Truth/Dare Selection -->
+            <div class="choice-buttons" id="choiceButtons">
+                <h2>What'll it be?</h2>
+                <div class="choice-grid">
+                    <button class="choice-btn truth-btn" id="truthBtn">
+                        <span class="choice-icon">🤔</span>
+                        TRUTH
+                    </button>
+                    <button class="choice-btn dare-btn" id="dareBtn">
+                        <span class="choice-icon">😈</span>
+                        DARE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Display -->
+            <div class="card-display hidden" id="cardDisplay">
+                <div class="card" id="card">
+                    <div class="card-type" id="cardType">TRUTH</div>
+                    <div class="card-content" id="cardContent"></div>
+                    <div class="card-category" id="cardCategory"></div>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn pass-btn" id="passBtn">
+                        <span>🙈</span> Pass (+1 Penalty)
+                    </button>
+                    <button class="action-btn complete-btn" id="completeBtn">
+                        <span>✅</span> Completed!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Penalty Display -->
+            <div class="penalty-display hidden" id="penaltyDisplay">
+                <h3>🎯 Penalty Challenge!</h3>
+                <p id="penaltyText"></p>
+                <button class="action-btn" id="penaltyDoneBtn">Done!</button>
+            </div>
+
+            <!-- Next Button -->
+            <div class="next-section">
+                <button class="next-btn hidden" id="nextBtn">
+                    <span>🎲</span> Next Turn
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value" id="truthCount">0</span>
+                    <span class="stat-label">Truths</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="dareCount">0</span>
+                    <span class="stat-label">Dares</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="passCount">0</span>
+                    <span class="stat-label">Passes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Add Section -->
+        <section class="custom-section" id="customSection">
+            <h3>Add Your Own</h3>
+            <div class="custom-form">
+                <select id="customType">
+                    <option value="truth">Truth</option>
+                    <option value="dare">Dare</option>
+                </select>
+                <select id="customMode">
+                    <option value="classic">Classic</option>
+                    <option value="party">Party</option>
+                    <option value="spicy">Spicy</option>
+                    <option value="kids">Kids</option>
+                </select>
+                <input type="text" id="customText" placeholder="Enter your question or challenge..." maxlength="200">
+                <button id="addCustomBtn">Add</button>
+            </div>
+            <div class="custom-list" id="customList"></div>
+        </section>
+
+        <!-- Back Button -->
+        <button class="back-btn hidden" id="backBtn">← Change Mode</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
